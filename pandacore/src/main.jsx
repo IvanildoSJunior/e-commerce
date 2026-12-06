@@ -5,6 +5,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import Products from "./pages/Products/Products.jsx";
 import Layout from "./components/Layout/Layout.jsx";
 import Home from "./pages/Home/Home.jsx";
+import ProductDetails from "./pages/ProductDetails/ProductDetails.jsx";
 
 createRoot(document.getElementById("root")).render(
 	<StrictMode>
@@ -13,6 +14,7 @@ createRoot(document.getElementById("root")).render(
 				<Route element={<Layout />}>
 					<Route path="/" element={<Home />} />
 					<Route path="/products" element={<Products />} />
+					<Route path="/products/:id" element={<ProductDetails />} />
 				</Route>
 			</Routes>
 		</BrowserRouter>
