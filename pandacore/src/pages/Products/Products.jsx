@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import ProductCard from "../../components/ProductCard/ProductCard.jsx";
+import { getProducts } from "../../services/productService.js";
 
 function Products() {
 	const [products, setProducts] = useState([]);
