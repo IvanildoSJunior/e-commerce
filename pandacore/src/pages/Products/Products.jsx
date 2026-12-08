@@ -7,10 +7,14 @@ function Products() {
 	const [error, setError] = useState(null);
 
 	useEffect(() => {
+		const controller = new AbortController();
 		async function fetchProducts() {
 			try {
 				const response = await fetch(
 					"https://dummyjson.com/products/category/laptops",
+					{
+						signal: controller.signal,
+					},
 				);
 
 				if (!response.ok) {
@@ -19,13 +23,20 @@ function Products() {
 				const data = await response.json();
 				setProducts(data.products);
 			} catch (error) {
-				console.error(error);
-				setError(error.message);
+				if (error.name !== "AbortError") {
+					setError(error.message);
+				}
 			} finally {
-				setLoading(false);
+				if (!controller.signal.aborted) {
+					setLoading(false);
+				}
 			}
 		}
 		fetchProducts();
+
+		return function cleanup() {
+			controller.abort();
+		};
 	}, []);
 
 	if (loading) {
