@@ -1,28 +1,23 @@
 import { useEffect, useState } from "react";
 import ProductCard from "../../components/ProductCard/ProductCard.jsx";
 import { getProducts } from "../../services/productService.js";
+import { useParams } from "react-router";
 
 function Products() {
 	const [products, setProducts] = useState([]);
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState(null);
+	const { category } = useParams();
 
 	useEffect(() => {
 		const controller = new AbortController();
-		async function fetchProducts() {
-			try {
-				const response = await fetch(
-					"https://dummyjson.com/products/category/laptops",
-					{
-						signal: controller.signal,
-					},
-				);
 
-				if (!response.ok) {
-					throw new Error("Erro ao buscar produtos!");
-				}
-				const data = await response.json();
-				setProducts(data.products);
+		async function fetchProducts() {
+			setLoading(true);
+			setError(null);
+			try {
+				const products = await getProducts(controller.signal, category);
+				setProducts(products);
 			} catch (error) {
 				if (error.name !== "AbortError") {
 					setError(error.message);
@@ -38,7 +33,7 @@ function Products() {
 		return function cleanup() {
 			controller.abort();
 		};
-	}, []);
+	}, [category]);
 
 	if (loading) {
 		return <p>Carregando produtos...</p>;
