@@ -1,5 +1,22 @@
+function normalizeProduct(product) {
+	const discountPercentage = product.discountPercentage;
+	const originalPrice = product.price / (1 - discountPercentage / 100);
+
+	return {
+		id: product.id,
+		name: product.title,
+		image: product.thumbnail,
+		price: product.price,
+		brand: product.brand,
+		description: product.description,
+		category: product.category,
+		discountPercentage,
+		originalPrice,
+	};
+}
+
 export async function getProducts(signal, category) {
-	let url = category
+	const url = category
 		? `https://dummyjson.com/products/category/${category}`
 		: "https://dummyjson.com/products";
 
@@ -10,24 +27,21 @@ export async function getProducts(signal, category) {
 	}
 	const data = await response.json();
 
-	function normalizeProduct(product) {
-		const discountPercentage = product.discountPercentage;
-		const originalPrice = product.price / (1 - discountPercentage / 100);
-
-		return {
-			id: product.id,
-			name: product.title,
-			image: product.thumbnail,
-			price: product.price,
-			brand: product.brand,
-			description: product.description,
-			category: product.category,
-			discountPercentage,
-			originalPrice,
-		};
-	}
-
 	const products = data.products.map(normalizeProduct);
 
 	return products;
+}
+
+export async function getProductById(signal, id) {
+	const response = await fetch(`https://dummyjson.com/products/${id}`, {
+		signal,
+	});
+
+	if (!response.ok) {
+		throw new Error("Erro ao buscar produto!");
+	}
+
+	const data = await response.json();
+
+	return normalizeProduct(data);
 }
