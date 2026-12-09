@@ -7,6 +7,10 @@ function ProductDetails() {
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState(null);
 	const { id } = useParams();
+	const formatter = new Intl.NumberFormat("pt-BR", {
+		style: "currency",
+		currency: "BRL",
+	});
 
 	useEffect(() => {
 		const controller = new AbortController();
@@ -35,7 +39,30 @@ function ProductDetails() {
 		};
 	}, [id]);
 
-	return <h1>Produto: {id} </h1>;
+	if (loading) {
+		return <p>Carregando produto...</p>;
+	}
+
+	if (error) {
+		return <p>{error}</p>;
+	}
+	if (!product) {
+		return <p>Produto não encontrado.</p>;
+	}
+
+	return (
+		<div>
+			<img src={product.image} alt={product.name} />
+			<h2>{product.name}</h2>
+			<p>{product.brand}</p>
+			<p>{product.description}</p>
+			<h3>
+				<s>{formatter.format(product.originalPrice)}</s>{" "}
+				{product.discountPercentage}% OFF
+			</h3>
+			<h2>{formatter.format(product.price)}</h2>
+		</div>
+	);
 }
 
 export default ProductDetails;
