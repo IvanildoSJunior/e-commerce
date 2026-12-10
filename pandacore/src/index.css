@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
 * {
 	box-sizing: border-box;
 }
@@ -9,8 +11,30 @@
 	--color-secondary: #20bfc5; /* Pequenos detalhes e elementos de destaque */
 	--color-text: #e8edf5; /* Textos principais */
 	--color-text-muted: #a7b4c7; /* Informações secundárias */
+
+	--font-body: "Inter", sans-serif;
+	--font-heading: "Space Grotesk", sans-serif;
+}
+
+#root {
+	width: 100%;
+	max-width: 1440px;
+	min-height: 100vh;
+	margin: 0 auto;
 }
 
 body {
 	margin: 0;
+	font-family: var(--font-body);
+	background-color: var(--color-bg);
+	color: var(--color-text);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--font-heading);
 }
