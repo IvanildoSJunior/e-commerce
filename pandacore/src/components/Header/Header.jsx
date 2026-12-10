@@ -7,12 +7,22 @@ function Header() {
 			<div className="header__content">
 				<div className="header__top">
 					<div className="header__brand">
-						<NavLink to="/" end>
+						<NavLink
+							to="/"
+							end
+							className={({ isActive }) => (isActive ? "active" : "")}
+						>
 							<h1 className="header__logo">LUNIKO</h1>
 						</NavLink>
 					</div>
 					<div className="header__actions">
-						<NavLink className="header__cart" to="/carrinho" end>
+						<NavLink
+							className={({ isActive }) =>
+								isActive ? "header__cart active" : "header__cart"
+							}
+							to="/carrinho"
+							end
+						>
 							Carrinho
 						</NavLink>
 					</div>
@@ -22,10 +32,18 @@ function Header() {
 					<button type="submit">Pesquisar</button>
 				</form>
 				<nav className="header__nav">
-					<NavLink to="/" end>
+					<NavLink
+						to="/"
+						end
+						className={({ isActive }) => (isActive ? "active" : "")}
+					>
 						Home
 					</NavLink>
-					<NavLink to="/products" end>
+					<NavLink
+						to="/products"
+						end
+						className={({ isActive }) => (isActive ? "active" : "")}
+					>
 						Produtos
 					</NavLink>
 				</nav>
