@@ -1,23 +1,27 @@
 import { NavLink } from "react-router";
+import "./Header.css";
 
 function Header() {
 	return (
-		<header>
-			<div className="header__brand">
-				<NavLink to="/" end>
-					<h1>LOGO</h1>
-				</NavLink>
-			</div>
-
-			<div>
+		<header className="header">
+			<div className="header__content">
+				<div className="header__top">
+					<div className="header__brand">
+						<NavLink to="/" end>
+							<h1 className="header__logo">LUNIKO</h1>
+						</NavLink>
+					</div>
+					<div className="header__actions">
+						<NavLink className="header__cart" to="/carrinho" end>
+							Carrinho
+						</NavLink>
+					</div>
+				</div>
 				<form className="header__search">
-					<input type="search" placeholder="Digite um produto" />
+					<input type="search" placeholder="Digite um produto..." />
 					<button type="submit">Pesquisar</button>
 				</form>
-			</div>
-
-			<div className="header__actions">
-				<nav>
+				<nav className="header__nav">
 					<NavLink to="/" end>
 						Home
 					</NavLink>
@@ -25,10 +29,6 @@ function Header() {
 						Produtos
 					</NavLink>
 				</nav>
-
-				<NavLink to="/carrinho" end>
-					Carrinho
-				</NavLink>
 			</div>
 		</header>
 	);

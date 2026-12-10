@@ -1,7 +1,7 @@
 function Home() {
 	return (
 		<main>
-			<h1>Boas-Vindas ao PandaCore</h1>
+			<h1>Boas-Vindas ao Luniko</h1>
 		</main>
 	);
 }
