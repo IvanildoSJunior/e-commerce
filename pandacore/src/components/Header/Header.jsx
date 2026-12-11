@@ -1,5 +1,6 @@
 import { NavLink } from "react-router";
 import "./Header.css";
+import { ShoppingCart } from "lucide-react";
 
 function Header() {
 	return (
@@ -23,7 +24,8 @@ function Header() {
 							to="/carrinho"
 							end
 						>
-							Carrinho
+							<ShoppingCart size={18} />
+							<span>Carrinho</span>
 						</NavLink>
 					</div>
 				</div>

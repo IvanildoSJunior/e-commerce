@@ -70,6 +70,18 @@
 	outline-offset: 3px;
 }
 
+.header__search input:focus {
+	outline: none;
+	border-color: var(--color-secondary);
+	box-shadow: 0 0 0 2px rgb(32 191 197 / 15%);
+}
+
+.header__cart {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
 .header__nav {
 	display: flex;
 	justify-content: center;
