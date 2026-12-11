@@ -5,7 +5,7 @@ function normalizeProduct(product) {
 	return {
 		id: product.id,
 		name: product.title,
-		image: product.thumbnail,
+		image: product.images?.[0] ?? product.thumbnail,
 		price: product.price,
 		brand: product.brand,
 		description: product.description,
