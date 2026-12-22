@@ -1,11 +1,13 @@
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import ProductCard from "../components/ProductCard";
 import { getProducts } from "../services/productService";
+import { useParams } from "react-router";
 
 function Products() {
 	const [products, setProducts] = useState([]);
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState(null);
+	const { category } = useParams();
 
 	useEffect(() => {
 		const controller = new AbortController();
@@ -15,7 +17,7 @@ function Products() {
 			setError(null);
 
 			try {
-				const products = await getProducts(controller.signal);
+				const products = await getProducts(controller.signal, category);
 				setProducts(products);
 			} catch (error) {
 				if (error.name !== "AbortError") {
@@ -33,7 +35,7 @@ function Products() {
 		return function cleanup() {
 			controller.abort();
 		};
-	}, []);
+	}, [category]);
 
 	if (loading) {
 		return <p>Carregando produtos...</p>;
