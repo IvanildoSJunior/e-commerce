@@ -1,0 +1,38 @@
+.header__container {
+	width: 100%;
+	background-color: var(--color-surface);
+}
+
+.header__content {
+	max-width: 1600px;
+	margin: 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 16px;
+	color: var(--color-text);
+}
+
+.header__content a {
+	color: var(--color-text);
+	text-decoration: none;
+}
+
+.header__nav {
+	display: flex;
+	gap: 20px;
+}
+
+.header__nav a {
+	font-size: 14px;
+	font-weight: 500;
+	transition: color 0.2s ease;
+}
+
+.header__nav a:hover {
+	color: var(--color-secondary);
+}
+
+.header__nav a.active {
+	color: var(--color-secondary);
+}
