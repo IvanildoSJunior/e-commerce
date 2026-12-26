@@ -1,4 +1,5 @@
 import { NavLink } from "react-router";
+import FeaturedProducts from "../components/FeaturedProducts";
 
 function Home() {
 	return (
@@ -9,12 +10,12 @@ function Home() {
 				<p>Encontre produtos de tecnologia para o seu dia a dia</p>
 
 				<NavLink to="/products" end>
-					[Ver Produtos]
+					Ver Produtos
 				</NavLink>
 			</section>
 
 			<section>
-				<h1>Produtos em destaque</h1>
+				<FeaturedProducts />
 			</section>
 		</main>
 	);
