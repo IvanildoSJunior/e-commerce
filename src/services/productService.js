@@ -1,3 +1,5 @@
+const categories = ["laptops", "mobile-accessories", "smartphones", "tablets"];
+
 function normalizeProduct(product) {
 	const discountPercentage = product.discountPercentage;
 	const originalPrice = product.price / (1 - discountPercentage / 100);
@@ -16,19 +18,45 @@ function normalizeProduct(product) {
 }
 
 export async function getProducts(signal, category) {
-	const url = category
-		? `https://dummyjson.com/products/category/${category}`
-		: "https://dummyjson.com/products";
+	let response;
+	let data;
 
-	const response = await fetch(url, { signal });
+	if (category) {
+		response = await fetch(
+			`https://dummyjson.com/products/category/${category}`,
+			{ signal },
+		);
 
-	if (!response.ok) {
-		throw new Error("Erro ao buscar produtos!");
+		if (!response.ok) {
+			throw new Error("Erro ao buscar produtos!");
+		}
+
+		data = (await response.json()).products;
+	} else {
+		const requests = categories.map((category) => {
+			return fetch(`https://dummyjson.com/products/category/${category}`, {
+				signal,
+			});
+		});
+
+		response = await Promise.all(requests);
+
+		if (response.some((response) => !response.ok)) {
+			throw new Error("Erro ao buscar produtos!");
+		}
+
+		const dataArray = await Promise.all(
+			response.map((response) => {
+				return response.json();
+			}),
+		);
+
+		data = dataArray.flatMap((group) => {
+			return group.products;
+		});
 	}
 
-	const data = await response.json();
-
-	const products = data.products.map(normalizeProduct);
+	const products = data.map(normalizeProduct);
 
 	return products;
 }
